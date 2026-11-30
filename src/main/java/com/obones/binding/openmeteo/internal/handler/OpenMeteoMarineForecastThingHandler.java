@@ -364,25 +364,25 @@ public class OpenMeteoMarineForecastThingHandler extends OpenMeteoBaseThingHandl
             case CHANNEL_MARINE_FORECAST_WAVE_HEIGHT -> Variable.wave_height;
             case CHANNEL_MARINE_FORECAST_WIND_WAVE_HEIGHT -> Variable.wind_wave_height;
             case CHANNEL_MARINE_FORECAST_SWELL_WAVE_HEIGHT -> Variable.swell_wave_height;
-            case CHANNEL_MARINE_FORECAST_SECONDARY_SWELL_WAVE_HEIGHT -> 141; // secondary_swell_wave_height
-            case CHANNEL_MARINE_FORECAST_TERTIARY_SWELL_WAVE_HEIGHT -> 145; // tertiary_swell_wave_height
+            case CHANNEL_MARINE_FORECAST_SECONDARY_SWELL_WAVE_HEIGHT -> Variable.secondary_swell_wave_height;
+            case CHANNEL_MARINE_FORECAST_TERTIARY_SWELL_WAVE_HEIGHT -> Variable.tertiary_swell_wave_height;
             case CHANNEL_MARINE_FORECAST_WAVE_DIRECTION -> Variable.wave_direction;
             case CHANNEL_MARINE_FORECAST_WIND_WAVE_DIRECTION -> Variable.wind_wave_direction;
             case CHANNEL_MARINE_FORECAST_SWELL_WAVE_DIRECTION -> Variable.swell_wave_direction;
-            case CHANNEL_MARINE_FORECAST_SECONDARY_SWELL_WAVE_DIRECTION -> 144; // secondary_swell_wave_direction
-            case CHANNEL_MARINE_FORECAST_TERTIARY_SWELL_WAVE_DIRECTION -> 148; // tertiary_swell_wave_direction
+            case CHANNEL_MARINE_FORECAST_SECONDARY_SWELL_WAVE_DIRECTION -> Variable.secondary_swell_wave_direction;
+            case CHANNEL_MARINE_FORECAST_TERTIARY_SWELL_WAVE_DIRECTION -> Variable.tertiary_swell_wave_direction;
             case CHANNEL_MARINE_FORECAST_WAVE_PERIOD -> Variable.wave_period;
             case CHANNEL_MARINE_FORECAST_WIND_WAVE_PERIOD -> Variable.wind_wave_period;
             case CHANNEL_MARINE_FORECAST_SWELL_WAVE_PERIOD -> Variable.swell_wave_period;
-            case CHANNEL_MARINE_FORECAST_SECONDARY_SWELL_WAVE_PERIOD -> 142; // secondary_swell_wave_period
-            case CHANNEL_MARINE_FORECAST_TERTIARY_SWELL_WAVE_PERIOD -> 146; // tertiary_swell_wave_period
+            case CHANNEL_MARINE_FORECAST_SECONDARY_SWELL_WAVE_PERIOD -> Variable.secondary_swell_wave_period;
+            case CHANNEL_MARINE_FORECAST_TERTIARY_SWELL_WAVE_PERIOD -> Variable.tertiary_swell_wave_period;
             case CHANNEL_MARINE_FORECAST_WIND_WAVE_PEAK_PERIOD -> Variable.wind_wave_peak_period;
             case CHANNEL_MARINE_FORECAST_SWELL_WAVE_PEAK_PERIOD -> Variable.swell_wave_peak_period;
-            case CHANNEL_MARINE_FORECAST_OCEAN_CURRENT_VELOCITY -> 108; // ocean_current_velocity
-            case CHANNEL_MARINE_FORECAST_OCEAN_CURRENT_DIRECTION -> 109; // ocean_current_direction
-            case CHANNEL_MARINE_FORECAST_SEA_SURFACE_TEMPERATURE -> 133; // sea_surface_temperature
-            case CHANNEL_MARINE_FORECAST_SEA_LEVEL_HEIGHT_MSL -> 132; // sea_level_height_msl
-            case CHANNEL_MARINE_FORECAST_INVERT_BAROMETER_HEIGHT -> 134; // invert_barometer_height
+            case CHANNEL_MARINE_FORECAST_OCEAN_CURRENT_VELOCITY -> Variable.ocean_current_velocity;
+            case CHANNEL_MARINE_FORECAST_OCEAN_CURRENT_DIRECTION -> Variable.ocean_current_direction;
+            case CHANNEL_MARINE_FORECAST_SEA_SURFACE_TEMPERATURE -> Variable.sea_surface_temperature;
+            case CHANNEL_MARINE_FORECAST_SEA_LEVEL_HEIGHT_MSL -> Variable.sea_level_height_msl;
+            case CHANNEL_MARINE_FORECAST_INVERT_BAROMETER_HEIGHT -> Variable.invert_barometer_height;
             default -> Variable.undefined;
         };
     }
