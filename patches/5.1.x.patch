@@ -1,0 +1,51 @@
+diff U3 a/src/main/java/com/obones/binding/openmeteo/internal/connection/OpenMeteoHttpUtil.java b/src/main/java/com/obones/binding/openmeteo/internal/connection/OpenMeteoHttpUtil.java
+--- a/src/main/java/com/obones/binding/openmeteo/internal/connection/OpenMeteoHttpUtil.java	Mon Nov 30 11:03:48 2026
++++ b/src/main/java/com/obones/binding/openmeteo/internal/connection/OpenMeteoHttpUtil.java	Mon Nov 30 11:17:33 2026
+@@ -9,13 +9,13 @@
+ 
+ import org.eclipse.jdt.annotation.NonNullByDefault;
+ import org.eclipse.jdt.annotation.Nullable;
+-import org.eclipse.jetty.client.AuthenticationStore;
+-import org.eclipse.jetty.client.BasicAuthentication;
+-import org.eclipse.jetty.client.ContentResponse;
+ import org.eclipse.jetty.client.HttpClient;
+ import org.eclipse.jetty.client.HttpProxy;
+ import org.eclipse.jetty.client.ProxyConfiguration;
+-import org.eclipse.jetty.client.Request;
++import org.eclipse.jetty.client.api.AuthenticationStore;
++import org.eclipse.jetty.client.api.ContentResponse;
++import org.eclipse.jetty.client.api.Request;
++import org.eclipse.jetty.client.util.BasicAuthentication;
+ import org.eclipse.jetty.http.HttpHeader;
+ import org.eclipse.jetty.http.HttpMethod;
+ import org.openhab.core.io.net.http.HttpClientFactory;
+@@ -82,7 +82,7 @@
+             Base64.Encoder var10000 = Base64.getEncoder();
+             String var10001 = user + ":" + password;
+             String basicAuthentication = "Basic " + var10000.encodeToString(var10001.getBytes());
+-            request.headers(f -> f.add(HttpHeader.AUTHORIZATION, basicAuthentication));
++            request.header(HttpHeader.AUTHORIZATION, basicAuthentication);
+         }
+ 
+         if (logger.isDebugEnabled()) {
+diff U3 a/src/main/java/com/obones/binding/openmeteo/internal/connection/OpenMeteoHttpConnection.java b/src/main/java/com/obones/binding/openmeteo/internal/connection/OpenMeteoHttpConnection.java
+--- a/src/main/java/com/obones/binding/openmeteo/internal/connection/OpenMeteoHttpConnection.java	Mon Nov 30 10:46:00 2026
++++ b/src/main/java/com/obones/binding/openmeteo/internal/connection/OpenMeteoHttpConnection.java	Mon Nov 30 11:22:04 2026
+@@ -19,6 +19,8 @@
+ import java.util.ArrayList;
+ import java.util.EnumSet;
+ 
++import javax.ws.rs.core.UriBuilder;
++
+ import org.eclipse.jdt.annotation.NonNullByDefault;
+ import org.eclipse.jdt.annotation.Nullable;
+ import org.openhab.core.library.types.PointType;
+@@ -27,8 +29,6 @@
+ import org.slf4j.LoggerFactory;
+ 
+ import com.openmeteo.sdk.WeatherApiResponse;
+-
+-import jakarta.ws.rs.core.UriBuilder;
+ 
+ /**
+  * The {@link OpenMeteoHttpConnection} represents an HTTP connection to the OpenMeteo API and provides forecast answers

@@ -9,13 +9,13 @@ import java.util.concurrent.TimeUnit;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
+import org.eclipse.jetty.client.AuthenticationStore;
+import org.eclipse.jetty.client.BasicAuthentication;
+import org.eclipse.jetty.client.ContentResponse;
 import org.eclipse.jetty.client.HttpClient;
 import org.eclipse.jetty.client.HttpProxy;
 import org.eclipse.jetty.client.ProxyConfiguration;
-import org.eclipse.jetty.client.api.AuthenticationStore;
-import org.eclipse.jetty.client.api.ContentResponse;
-import org.eclipse.jetty.client.api.Request;
-import org.eclipse.jetty.client.util.BasicAuthentication;
+import org.eclipse.jetty.client.Request;
 import org.eclipse.jetty.http.HttpHeader;
 import org.eclipse.jetty.http.HttpMethod;
 import org.openhab.core.io.net.http.HttpClientFactory;
@@ -82,7 +82,7 @@ public class OpenMeteoHttpUtil {
             Base64.Encoder var10000 = Base64.getEncoder();
             String var10001 = user + ":" + password;
             String basicAuthentication = "Basic " + var10000.encodeToString(var10001.getBytes());
-            request.header(HttpHeader.AUTHORIZATION, basicAuthentication);
+            request.headers(f -> f.add(HttpHeader.AUTHORIZATION, basicAuthentication));
         }
 
         if (logger.isDebugEnabled()) {
