@@ -49,3 +49,321 @@ diff U3 a/src/main/java/com/obones/binding/openmeteo/internal/connection/OpenMet
  
  /**
   * The {@link OpenMeteoHttpConnection} represents an HTTP connection to the OpenMeteo API and provides forecast answers
+diff U3 a/src/main/java/com/obones/binding/openmeteo/internal/handler/OpenMeteoBaseThingHandler.java b/src/main/java/com/obones/binding/openmeteo/internal/handler/OpenMeteoBaseThingHandler.java
+--- a/src/main/java/com/obones/binding/openmeteo/internal/handler/OpenMeteoBaseThingHandler.java	Mon Nov 30 11:45:10 2026
++++ b/src/main/java/com/obones/binding/openmeteo/internal/handler/OpenMeteoBaseThingHandler.java	Mon Nov 30 11:53:40 2026
+@@ -112,8 +112,7 @@
+ 
+         if (thisBridge == null) {
+             logger.trace("initialize() updating ThingStatus to OFFLINE/CONFIGURATION_PENDING.");
+-            updateStatus(ThingStatus.OFFLINE);
+-            updateStatus(ThingStatusDetail.CONFIGURATION_PENDING);
++            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_PENDING);
+ 
+         } else if (thisBridge.getStatus() == ThingStatus.ONLINE) {
+             logger.trace("initialize() checking for configuration validity.");
+@@ -128,8 +127,7 @@
+             }
+         } else {
+             logger.trace("initialize() updating ThingStatus to OFFLINE/BRIDGE_OFFLINE.");
+-            updateStatus(ThingStatus.OFFLINE);
+-            updateStatus(ThingStatusDetail.BRIDGE_OFFLINE);
++            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.BRIDGE_OFFLINE);
+         }
+         logger.trace("initialize() done.");
+     }
+@@ -137,8 +135,8 @@
+     protected synchronized boolean validateConfig() {
+         OpenMeteoBaseThingConfiguration config = getConfigAs(OpenMeteoBaseThingConfiguration.class);
+         if (config.location.trim().isEmpty()) {
+-            updateStatus(ThingStatus.OFFLINE);
+-            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-missing-location");
++            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
++                    "@text/offline.conf-error-missing-location");
+             return false;
+         }
+ 
+@@ -146,8 +144,8 @@
+             location = new PointType(config.location);
+         } catch (IllegalArgumentException e) {
+             logger.warn("Error parsing 'location' parameter: {}", e.getMessage());
+-            updateStatus(ThingStatus.OFFLINE);
+-            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-parsing-location");
++            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
++                    "@text/offline.conf-error-parsing-location");
+             location = null;
+             return false;
+         }
+@@ -306,17 +304,14 @@
+     public void bridgeStatusChanged(ThingStatusInfo info) {
+         switch (info.getStatus()) {
+             case OFFLINE:
+-                updateStatus(ThingStatus.OFFLINE);
+-                updateStatus(ThingStatusDetail.BRIDGE_OFFLINE);
++                updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.BRIDGE_OFFLINE);
+                 break;
+ 
+             case ONLINE:
+-                if (location == null) {
++                if (location == null)
+                     initialize();
+-                } else {
+-                    updateStatus(ThingStatus.ONLINE);
+-                    updateStatus(ThingStatusDetail.NONE);
+-                }
++                else
++                    updateStatus(ThingStatus.ONLINE, ThingStatusDetail.NONE);
+                 break;
+ 
+             default:
+@@ -358,11 +353,9 @@
+                 updateStatus(ThingStatus.ONLINE);
+             }
+         } catch (CommunicationException e) {
+-            updateStatus(ThingStatus.OFFLINE);
+-            updateStatus(ThingStatusDetail.COMMUNICATION_ERROR, e.getRawMessage());
++            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.COMMUNICATION_ERROR, e.getRawMessage());
+         } catch (ConfigurationException e) {
+-            updateStatus(ThingStatus.OFFLINE);
+-            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, e.getRawMessage());
++            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR, e.getRawMessage());
+         }
+     }
+ 
+diff U3 a/src/main/java/com/obones/binding/openmeteo/internal/handler/OpenMeteoForecastThingHandler.java b/src/main/java/com/obones/binding/openmeteo/internal/handler/OpenMeteoForecastThingHandler.java
+--- a/src/main/java/com/obones/binding/openmeteo/internal/handler/OpenMeteoForecastThingHandler.java	Mon Nov 30 11:45:38 2026
++++ b/src/main/java/com/obones/binding/openmeteo/internal/handler/OpenMeteoForecastThingHandler.java	Mon Nov 30 11:54:03 2026
+@@ -84,28 +84,26 @@
+ 
+             if (config.includeGlobalTiltedIrradiance) {
+                 if (config.panelAzimuth == null) {
+-                    updateStatus(ThingStatus.OFFLINE);
+-                    updateStatus(ThingStatusDetail.CONFIGURATION_ERROR,
++                    updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
+                             "@text/offline.conf-error-missing-panel-azimuth");
+                     return false;
+                 }
+ 
+                 if (config.panelTilt == null) {
+-                    updateStatus(ThingStatus.OFFLINE);
+-                    updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-missing-panel-tilt");
++                    updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
++                            "@text/offline.conf-error-missing-panel-tilt");
+                     return false;
+                 }
+             }
+ 
+             if ((config.pastDays != null) && config.dailySplit) {
+-                updateStatus(ThingStatus.OFFLINE);
+-                updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-no-past-days-with-split");
++                updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
++                        "@text/offline.conf-error-no-past-days-with-split");
+                 return false;
+             }
+ 
+             if ((config.pastHours != null) && config.hourlySplit) {
+-                updateStatus(ThingStatus.OFFLINE);
+-                updateStatus(ThingStatusDetail.CONFIGURATION_ERROR,
++                updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
+                         "@text/offline.conf-error-no-past-hours-with-split");
+                 return false;
+             }
+diff U3 a/src/main/resources/OH-INF/thing/channels.xml b/src/main/resources/OH-INF/thing/channels.xml
+--- a/src/main/resources/OH-INF/thing/channels.xml	Mon Nov 30 11:43:28 2026
++++ b/src/main/resources/OH-INF/thing/channels.xml	Mon Nov 30 11:54:13 2026
+@@ -49,8 +49,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.gust-speed.description</description>
+ 		<category>Wind</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Wind</property>
++			<tag>Measurement</tag>
++			<tag>Wind</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.1f %unit%"/>
+ 	</channel-type>
+@@ -61,8 +61,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.shortwave-radiation.description</description>
+ 		<category>Sun</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Radiation</property>
++			<tag>Measurement</tag>
++			<tag>Radiation</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -73,8 +73,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.direct-radiation.description</description>
+ 		<category>Sun</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Radiation</property>
++			<tag>Measurement</tag>
++			<tag>Radiation</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -85,8 +85,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.direct-normal-irradiance.description</description>
+ 		<category>Sun</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Irradiance</property>
++			<tag>Measurement</tag>
++			<tag>Irradiance</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -97,8 +97,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.diffuse-radiation.description</description>
+ 		<category>Sun</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Radiation</property>
++			<tag>Measurement</tag>
++			<tag>Radiation</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -109,8 +109,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.global-tilted-irradiance.description</description>
+ 		<category>Sun</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Irradiance</property>
++			<tag>Measurement</tag>
++			<tag>Irradiance</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -121,8 +121,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.terrestrial-solar-radiation.description</description>
+ 		<category>Sun</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Radiation</property>
++			<tag>Measurement</tag>
++			<tag>Radiation</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -133,7 +133,7 @@
+ 		<description>@text/channel-type.openmeteo.forecast.vapour-pressure-deficit.description</description>
+ 		<category>Humidity</category>
+ 		<tags>
+-			<point>Measurement</point>
++			<tag>Measurement</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -144,8 +144,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.cape.description</description>
+ 		<category>Energy</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Energy</property>
++			<tag>Measurement</tag>
++			<tag>Energy</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f J/kg"/>
+ 	</channel-type>
+@@ -156,8 +156,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.evapotranspiration.description</description>
+ 		<category>Moisture</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Moisture</property>
++			<tag>Measurement</tag>
++			<tag>Moisture</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -168,8 +168,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.et0-fao-evapotranspiration.description</description>
+ 		<category>Moisture</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Moisture</property>
++			<tag>Measurement</tag>
++			<tag>Moisture</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -180,8 +180,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.precipitation.description</description>
+ 		<category>Rain</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Rain</property>
++			<tag>Measurement</tag>
++			<tag>Rain</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -192,8 +192,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.precipitation-hours.description</description>
+ 		<category>Rain</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Rain</property>
++			<tag>Measurement</tag>
++			<tag>Rain</tag>
+ 		</tags>
+ 		<state readOnly="true"/>
+ 	</channel-type>
+@@ -204,8 +204,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.snow.description</description>
+ 		<category>Snow</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Snow</property>
++			<tag>Measurement</tag>
++			<tag>Snow</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -224,8 +224,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.rain.description</description>
+ 		<category>Rain</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Rain</property>
++			<tag>Measurement</tag>
++			<tag>Rain</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -236,8 +236,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.showers.description</description>
+ 		<category>Rain</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Rain</property>
++			<tag>Measurement</tag>
++			<tag>Rain</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -264,8 +264,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.snow-depth.description</description>
+ 		<category>Snow</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Snow</property>
++			<tag>Measurement</tag>
++			<tag>Snow</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>
+@@ -276,8 +276,8 @@
+ 		<description>@text/channel-type.openmeteo.forecast.freezing-level-height.description</description>
+ 		<category>Temperature</category>
+ 		<tags>
+-			<point>Measurement</point>
+-			<property>Altitude</property>
++			<tag>Measurement</tag>
++			<tag>Altitude</tag>
+ 		</tags>
+ 		<state readOnly="true" pattern="%.2f %unit%"/>
+ 	</channel-type>

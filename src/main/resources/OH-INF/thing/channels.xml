@@ -49,8 +49,8 @@
 		<description>@text/channel-type.openmeteo.forecast.gust-speed.description</description>
 		<category>Wind</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Wind</tag>
+			<point>Measurement</point>
+			<property>Wind</property>
 		</tags>
 		<state readOnly="true" pattern="%.1f %unit%"/>
 	</channel-type>
@@ -61,8 +61,8 @@
 		<description>@text/channel-type.openmeteo.forecast.shortwave-radiation.description</description>
 		<category>Sun</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Radiation</tag>
+			<point>Measurement</point>
+			<property>Radiation</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -73,8 +73,8 @@
 		<description>@text/channel-type.openmeteo.forecast.direct-radiation.description</description>
 		<category>Sun</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Radiation</tag>
+			<point>Measurement</point>
+			<property>Radiation</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -85,8 +85,8 @@
 		<description>@text/channel-type.openmeteo.forecast.direct-normal-irradiance.description</description>
 		<category>Sun</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Irradiance</tag>
+			<point>Measurement</point>
+			<property>Irradiance</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -97,8 +97,8 @@
 		<description>@text/channel-type.openmeteo.forecast.diffuse-radiation.description</description>
 		<category>Sun</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Radiation</tag>
+			<point>Measurement</point>
+			<property>Radiation</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -109,8 +109,8 @@
 		<description>@text/channel-type.openmeteo.forecast.global-tilted-irradiance.description</description>
 		<category>Sun</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Irradiance</tag>
+			<point>Measurement</point>
+			<property>Irradiance</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -121,8 +121,8 @@
 		<description>@text/channel-type.openmeteo.forecast.terrestrial-solar-radiation.description</description>
 		<category>Sun</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Radiation</tag>
+			<point>Measurement</point>
+			<property>Radiation</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -133,7 +133,7 @@
 		<description>@text/channel-type.openmeteo.forecast.vapour-pressure-deficit.description</description>
 		<category>Humidity</category>
 		<tags>
-			<tag>Measurement</tag>
+			<point>Measurement</point>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -144,8 +144,8 @@
 		<description>@text/channel-type.openmeteo.forecast.cape.description</description>
 		<category>Energy</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Energy</tag>
+			<point>Measurement</point>
+			<property>Energy</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f J/kg"/>
 	</channel-type>
@@ -156,8 +156,8 @@
 		<description>@text/channel-type.openmeteo.forecast.evapotranspiration.description</description>
 		<category>Moisture</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Moisture</tag>
+			<point>Measurement</point>
+			<property>Moisture</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -168,8 +168,8 @@
 		<description>@text/channel-type.openmeteo.forecast.et0-fao-evapotranspiration.description</description>
 		<category>Moisture</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Moisture</tag>
+			<point>Measurement</point>
+			<property>Moisture</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -180,8 +180,8 @@
 		<description>@text/channel-type.openmeteo.forecast.precipitation.description</description>
 		<category>Rain</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Rain</tag>
+			<point>Measurement</point>
+			<property>Rain</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -192,8 +192,8 @@
 		<description>@text/channel-type.openmeteo.forecast.precipitation-hours.description</description>
 		<category>Rain</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Rain</tag>
+			<point>Measurement</point>
+			<property>Rain</property>
 		</tags>
 		<state readOnly="true"/>
 	</channel-type>
@@ -204,8 +204,8 @@
 		<description>@text/channel-type.openmeteo.forecast.snow.description</description>
 		<category>Snow</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Snow</tag>
+			<point>Measurement</point>
+			<property>Snow</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -224,8 +224,8 @@
 		<description>@text/channel-type.openmeteo.forecast.rain.description</description>
 		<category>Rain</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Rain</tag>
+			<point>Measurement</point>
+			<property>Rain</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -236,8 +236,8 @@
 		<description>@text/channel-type.openmeteo.forecast.showers.description</description>
 		<category>Rain</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Rain</tag>
+			<point>Measurement</point>
+			<property>Rain</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -264,8 +264,8 @@
 		<description>@text/channel-type.openmeteo.forecast.snow-depth.description</description>
 		<category>Snow</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Snow</tag>
+			<point>Measurement</point>
+			<property>Snow</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>
@@ -276,8 +276,8 @@
 		<description>@text/channel-type.openmeteo.forecast.freezing-level-height.description</description>
 		<category>Temperature</category>
 		<tags>
-			<tag>Measurement</tag>
-			<tag>Altitude</tag>
+			<point>Measurement</point>
+			<property>Altitude</property>
 		</tags>
 		<state readOnly="true" pattern="%.2f %unit%"/>
 	</channel-type>

@@ -112,7 +112,8 @@ public abstract class OpenMeteoBaseThingHandler extends BaseThingHandler {
 
         if (thisBridge == null) {
             logger.trace("initialize() updating ThingStatus to OFFLINE/CONFIGURATION_PENDING.");
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_PENDING);
+            updateStatus(ThingStatus.OFFLINE);
+            updateStatus(ThingStatusDetail.CONFIGURATION_PENDING);
 
         } else if (thisBridge.getStatus() == ThingStatus.ONLINE) {
             logger.trace("initialize() checking for configuration validity.");
@@ -127,7 +128,8 @@ public abstract class OpenMeteoBaseThingHandler extends BaseThingHandler {
             }
         } else {
             logger.trace("initialize() updating ThingStatus to OFFLINE/BRIDGE_OFFLINE.");
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.BRIDGE_OFFLINE);
+            updateStatus(ThingStatus.OFFLINE);
+            updateStatus(ThingStatusDetail.BRIDGE_OFFLINE);
         }
         logger.trace("initialize() done.");
     }
@@ -135,8 +137,8 @@ public abstract class OpenMeteoBaseThingHandler extends BaseThingHandler {
     protected synchronized boolean validateConfig() {
         OpenMeteoBaseThingConfiguration config = getConfigAs(OpenMeteoBaseThingConfiguration.class);
         if (config.location.trim().isEmpty()) {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
-                    "@text/offline.conf-error-missing-location");
+            updateStatus(ThingStatus.OFFLINE);
+            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-missing-location");
             return false;
         }
 
@@ -144,8 +146,8 @@ public abstract class OpenMeteoBaseThingHandler extends BaseThingHandler {
             location = new PointType(config.location);
         } catch (IllegalArgumentException e) {
             logger.warn("Error parsing 'location' parameter: {}", e.getMessage());
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
-                    "@text/offline.conf-error-parsing-location");
+            updateStatus(ThingStatus.OFFLINE);
+            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-parsing-location");
             location = null;
             return false;
         }
@@ -304,14 +306,17 @@ public abstract class OpenMeteoBaseThingHandler extends BaseThingHandler {
     public void bridgeStatusChanged(ThingStatusInfo info) {
         switch (info.getStatus()) {
             case OFFLINE:
-                updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.BRIDGE_OFFLINE);
+                updateStatus(ThingStatus.OFFLINE);
+                updateStatus(ThingStatusDetail.BRIDGE_OFFLINE);
                 break;
 
             case ONLINE:
-                if (location == null)
+                if (location == null) {
                     initialize();
-                else
-                    updateStatus(ThingStatus.ONLINE, ThingStatusDetail.NONE);
+                } else {
+                    updateStatus(ThingStatus.ONLINE);
+                    updateStatus(ThingStatusDetail.NONE);
+                }
                 break;
 
             default:
@@ -353,9 +358,11 @@ public abstract class OpenMeteoBaseThingHandler extends BaseThingHandler {
                 updateStatus(ThingStatus.ONLINE);
             }
         } catch (CommunicationException e) {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.COMMUNICATION_ERROR, e.getRawMessage());
+            updateStatus(ThingStatus.OFFLINE);
+            updateStatus(ThingStatusDetail.COMMUNICATION_ERROR, e.getRawMessage());
         } catch (ConfigurationException e) {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR, e.getRawMessage());
+            updateStatus(ThingStatus.OFFLINE);
+            updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, e.getRawMessage());
         }
     }
 

@@ -84,26 +84,28 @@ public class OpenMeteoForecastThingHandler extends OpenMeteoBaseThingHandler {
 
             if (config.includeGlobalTiltedIrradiance) {
                 if (config.panelAzimuth == null) {
-                    updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
+                    updateStatus(ThingStatus.OFFLINE);
+                    updateStatus(ThingStatusDetail.CONFIGURATION_ERROR,
                             "@text/offline.conf-error-missing-panel-azimuth");
                     return false;
                 }
 
                 if (config.panelTilt == null) {
-                    updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
-                            "@text/offline.conf-error-missing-panel-tilt");
+                    updateStatus(ThingStatus.OFFLINE);
+                    updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-missing-panel-tilt");
                     return false;
                 }
             }
 
             if ((config.pastDays != null) && config.dailySplit) {
-                updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
-                        "@text/offline.conf-error-no-past-days-with-split");
+                updateStatus(ThingStatus.OFFLINE);
+                updateStatus(ThingStatusDetail.CONFIGURATION_ERROR, "@text/offline.conf-error-no-past-days-with-split");
                 return false;
             }
 
             if ((config.pastHours != null) && config.hourlySplit) {
-                updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
+                updateStatus(ThingStatus.OFFLINE);
+                updateStatus(ThingStatusDetail.CONFIGURATION_ERROR,
                         "@text/offline.conf-error-no-past-hours-with-split");
                 return false;
             }
